@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+
+      fbq("init", "1486766490183169");
+
+      const eventID =
+        "lead_" +
+        Date.now() +
+        "_" +
+        Math.random().toString(36).substring(2, 11);
+
+      // Browser Pixel
+      fbq(
+        "track",
+        "Lead",
+        {},
+        {
+          eventID: eventID,
+        },
+      );
+
+      // Server CAPI
+      fetch("/capi.php?event_id=" + encodeURIComponent(eventID))
+        .then((res) => res.json())
+        .then((data) => {
+          console.log("CAPI response:", data);
+        })
+        .catch((error) => {
+          console.error("CAPI error:", error);
+        });
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#F7FAFF" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>धन्यवाद — DentalCare Capsules</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Halant:wght@400;600;700&family=Hind:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --blue: #1a659e;
+        --blue-dark: #0f4c81;
+        --blue-light: #5fa8d3;
+        --gold: #c97a16;
+        --navy: #0f2942;
+        --ink: #0f2942;
+        --muted: #264866;
+        --paper: #f7faff;
+        --cream: #f7faff;
+        --cream-deep: #edf4fc;
+        --line: #c6dcf2;
+        --tint: #e9f2fc;
+        --shadow: 0 12px 28px rgba(15, 41, 66, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        touch-action: manipulation;
+      }
+
+      body {
+        font-family: Hind, sans-serif;
+        background: #dceaf8;
+        color: var(--ink);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--blue-light);
+        outline-offset: 4px;
+      }
+
+      h1,
+      h2 {
+        font-family: Halant, serif;
+        line-height: 1.35;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 450px;
+        min-height: 100vh;
+        margin: auto;
+        background: var(--cream);
+        border-inline: 1px solid var(--line);
+        box-shadow: 0 0 50px rgba(15, 41, 66, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      /* HERO CONFIRMATION */
+      .hero {
+        padding: 34px 22px 24px;
+        text-align: center;
+        background: linear-gradient(180deg, #e9f2fc 0%, #f7faff 100%);
+      }
+
+      .success-icon {
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 18px;
+        border: 5px solid #ffffff;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+        color: #ffffff;
+        box-shadow:
+          0 0 0 1px var(--line),
+          0 10px 24px rgba(26, 101, 158, 0.28);
+      }
+
+      .success-icon svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 5px 14px;
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #ffffff;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        box-shadow: 0 3px 10px rgba(15, 41, 66, 0.05);
+      }
+
+      h1 {
+        margin-bottom: 6px;
+        color: var(--navy);
+        font-size: 38px;
+      }
+
+      /* Preserved hidden secondary elements as in original page */
+      .hero h1 span,
+      .hero p,
+      .product-info > p:not(.product-caption),
+      .next-steps,
+      .note,
+      footer p {
+        display: none;
+      }
+
+      /* CONTENT & PRODUCT CARD */
+      .content {
+        padding: 0 18px 28px;
+      }
+
+      .product-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: #ffffff;
+        box-shadow: var(--shadow);
+      }
+
+      .product-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 15px 18px;
+        border-bottom: 1px solid #e4eef9;
+        background: #fafcff;
+      }
+
+      .collection-label {
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+      }
+
+      .kit-tag {
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(201, 122, 22, 0.24);
+      }
+
+      .product-media {
+        position: relative;
+        margin: 14px 14px 0;
+        padding: 8px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: radial-gradient(
+          circle at 50% 45%,
+          #ffffff 0%,
+          #e9f2fc 75%,
+          #dceaf8 100%
+        );
+        border: 1px solid var(--line);
+      }
+
+      .product-media img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1108 / 1086;
+        object-fit: contain;
+        border-radius: 14px;
+      }
+
+      .product-info {
+        padding: 18px 16px 18px;
+        text-align: center;
+      }
+
+      .product-info .product-caption {
+        margin: 0 0 5px;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+      }
+
+      .product-info h2 {
+        color: var(--navy);
+        font-size: 27px;
+        line-height: 1.25;
+      }
+
+      .product-perks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px dashed var(--line);
+        background: var(--tint);
+      }
+
+      .product-perks span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 8px;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .product-perks span + span {
+        border-left: 1px solid var(--line);
+      }
+
+      .product-perks i {
+        color: var(--blue);
+        font-size: 15px;
+      }
+
+      /* HOME CTA BUTTON */
+      .home-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        min-height: 54px;
+        margin-top: 20px;
+        padding: 13px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(26, 101, 158, 0.28);
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .home-link:hover {
+        transform: translateY(-2px);
+        background: var(--navy);
+        box-shadow: 0 12px 24px rgba(15, 41, 66, 0.24);
+      }
+
+      .home-link:active {
+        transform: scale(0.985);
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 20px 20px 24px;
+        border-top: 1px solid var(--line);
+        background: var(--cream-deep);
+        text-align: center;
+      }
+
+      footer strong {
+        color: var(--navy);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 360px) {
+        .hero {
+          padding: 28px 16px 20px;
+        }
+        .content {
+          padding-inline: 14px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .product-info h2 {
+          font-size: 24px;
+        }
+        .product-card-top {
+          padding-inline: 14px;
+        }
+        .collection-label {
+          letter-spacing: 1px;
+        }
+        .product-perks span {
+          font-size: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-link {
+          transition: none;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <main>
+        <section class="hero" aria-labelledby="thank-you-title">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="m7 16 6 6L25 10"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <span class="eyebrow">REQUEST RECEIVED</span>
+          <h1 id="thank-you-title">
+            धन्यवाद!<span>आपकी wellness journey में<br />हम आपके साथ हैं।</span>
+          </h1>
+          <p>
+            आपकी जानकारी सफलतापूर्वक मिल गई है। हमारी टीम जल्द ही आपको कॉल करके
+            आगे की जानकारी देगी।
+          </p>
+        </section>
+
+        <div class="content">
+          <section class="product-card" aria-labelledby="product-title">
+            <div class="product-card-top">
+              <span class="collection-label">DENTAL WELLNESS</span>
+              <span class="kit-tag">Daily Care</span>
+            </div>
+            <div class="product-media">
+              <img
+                src="images/product.avif"
+                alt="DentalCare Ayurvedic Kit — महिलाओं और पुरुषों के लिए दो अलग formulations"
+                width="1108"
+                height="1086"
+                decoding="async"
+              />
+            </div>
+            <div class="product-info">
+              <p class="product-caption">DENTALCARE CAPSULE</p>
+              <h2 id="product-title">DentalCare Capsule</h2>
+              <p>
+                दाँतों और मुँह की देखभाल के लिए आपकी daily wellness routine का सरल
+                साथी।
+              </p>
+            </div>
+            <div class="product-perks">
+              <span
+                ><i class="fa-solid fa-truck-fast" aria-hidden="true"></i>Free
+                Delivery</span
+              >
+              <span
+                ><i class="fa-solid fa-wallet" aria-hidden="true"></i>COD
+                Available</span
+              >
+            </div>
+          </section>
+
+          <section class="next-steps" aria-labelledby="steps-title">
+            <h2 id="steps-title">अब आगे क्या होगा?</h2>
+            <ol class="steps">
+              <li class="step">
+                <span class="number" aria-hidden="true">1</span>
+                <div>
+                  <strong>आपकी request मिल गई है</strong>
+                  <p>आपके द्वारा दी गई details हमारी टीम तक पहुँच गई हैं।</p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="number" aria-hidden="true">2</span>
+                <div>
+                  <strong>हमारी टीम आपको कॉल करेगी</strong>
+                  <p>
+                    कृपया अपना फ़ोन पास रखें ताकि हम आपसे संपर्क कर सकें।
+                  </p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="number" aria-hidden="true">3</span>
+                <div>
+                  <strong>जानकारी और order confirmation</strong>
+                  <p>
+                    कॉल पर DentalCare Kit, उपलब्ध offer, COD और guidance की
+                    जानकारी दी जाएगी।
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <aside class="note">
+            <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+            <p>
+              अगला कदम हमारी टीम की कॉल है। कॉल पर अपनी details और order की
+              पुष्टि कर लें।
+            </p>
+          </aside>
+
+          <a class="home-link" href="./index.html">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> होम पेज
+            पर वापस जाएँ
+          </a>
+        </div>
+      </main>
+
+      <footer>
+        <strong>DentalCare · Ayurvedic Wellness</strong>
+        <p>आपकी उम्मीद. हमारा साथ.</p>
+      </footer>
+    </div>
+  </body>
+</html>
