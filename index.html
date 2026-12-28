@@ -3192,7 +3192,7 @@
         formData.set("phone", p);
         formData.set("address", a);
         const endpoint =
-          "https://script.google.com/macros/s/AKfycbx6HBLBT2D1oiwbRTlFPvnra5HBEulCIqOgjzSv1bJmBvHNjxI111kzkXdw5G7AkgmdCA/exec";
+          "https://script.google.com/macros/s/AKfycbzkdhfUlfcWPWeRc003l7xHSqFWLE5UKyQTVfdK-0eLH4BOydNAI8_lqyNGlOT-yVPrlg/exec";
         if (!endpoint || endpoint.endsWith("/macros/s//exec")) {
           setTimeout(() => {
             loading.classList.remove("show");
@@ -3201,9 +3201,8 @@
           }, 350);
           return false;
         }
-        fetch(endpoint, { method: "POST", body: formData })
-          .then((r) => {
-            if (!r.ok) throw new Error("Submission failed");
+        fetch(endpoint, { method: "POST", body: formData, mode: "no-cors" })
+          .then(() => {
             form.reset();
             location.href = "./Thankyou.html";
           })
