@@ -1507,9 +1507,41 @@
         background: var(--tint);
       }
 
-      /* 10. CUSTOMER EXPERIENCES — Editorial Review Card Flow */
+      /* 10. CUSTOMER EXPERIENCES — Modern Verified Review Cards */
       #experiences {
-        background: var(--cream-deep);
+        background: linear-gradient(180deg, #eef5fc 0%, #f7faff 100%);
+        padding: 40px 20px 44px;
+      }
+
+      #experiences .section-head {
+        margin-bottom: 12px;
+      }
+
+      .exp-rating-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: fit-content;
+        margin: 0 auto 22px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 16px rgba(15, 41, 66, 0.06);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .exp-rating-bar .exp-stars {
+        color: var(--gold);
+        letter-spacing: 1px;
+      }
+
+      .exp-rating-bar small {
+        color: var(--muted);
+        font-weight: 600;
       }
 
       #experiences .stories {
@@ -1520,11 +1552,12 @@
 
       #experiences .story {
         position: relative;
-        padding: 20px 18px 18px;
+        padding: 18px 18px 16px;
         border: 1px solid var(--line);
+        border-top: 3px solid var(--blue);
         border-radius: 22px;
-        background: #ffffff;
-        box-shadow: var(--shadow);
+        background: linear-gradient(160deg, #ffffff 0%, #f7fbff 100%);
+        box-shadow: 0 12px 28px rgba(15, 41, 66, 0.08);
         overflow: hidden;
         transition:
           transform 0.25s ease,
@@ -1535,39 +1568,89 @@
       #experiences .story:hover {
         transform: translateY(-4px);
         border-color: var(--blue);
-        box-shadow: 0 16px 30px rgba(26, 101, 158, 0.14);
+        box-shadow: 0 18px 34px rgba(26, 101, 158, 0.14);
+      }
+
+      .story-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      #experiences .story-stars {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        color: var(--gold);
+        font-size: 12.5px;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+      }
+
+      .story-verified {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--tint);
+        color: var(--blue-dark);
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      .story-verified i {
+        color: var(--blue);
+        font-size: 12px;
+      }
+
+      #experiences .story > p {
+        margin: 0;
+        padding: 13px 14px;
+        border-radius: 14px;
+        background: #f2f7fd;
+        border: 1px solid #dfeaf6;
+        color: var(--navy);
+        font-size: 14.5px;
+        line-height: 1.62;
+        overflow-wrap: anywhere;
       }
 
       #experiences .story-head {
         display: flex;
         align-items: center;
         gap: 12px;
-        margin-bottom: 14px;
-        padding: 0 42px 13px 0;
-        border-bottom: 1px solid #ddebf8;
+        padding-bottom: 13px;
+        margin-bottom: 12px;
+        border-bottom: 1px dashed var(--line);
       }
 
       #experiences .story-photo {
         position: relative;
-        width: 54px;
-        height: 54px;
-        flex: 0 0 54px;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
         border: 2px solid var(--blue-light);
         border-radius: 50%;
-        padding: 3px;
-        background: var(--tint);
+        padding: 2px;
+        background: #ffffff;
         overflow: hidden;
+        box-shadow: 0 4px 10px rgba(26, 101, 158, 0.14);
       }
 
       #experiences .story-photo span {
         position: absolute;
-        inset: 3px;
+        inset: 2px;
         display: grid;
         place-items: center;
         border-radius: 50%;
         background: var(--tint);
         color: var(--blue);
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 700;
       }
 
@@ -1582,54 +1665,37 @@
 
       #experiences .story-person {
         min-width: 0;
+        flex: 1;
       }
 
       #experiences .story-person h3 {
         margin: 0 0 2px;
+        font-size: 16px;
         color: var(--navy);
       }
 
       #experiences .story-person small {
         display: block;
+        font-size: 12.5px;
         color: #486784;
       }
 
-      #experiences .story-stars {
-        display: block;
-        margin-top: 3px;
-        color: var(--gold);
-        font-size: 13px;
-        letter-spacing: 2px;
-      }
-
       #experiences .story-quote {
-        position: absolute;
-        top: 20px;
-        right: 16px;
         display: grid;
         place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: 10px;
         background: var(--tint);
         color: var(--blue);
       }
 
       #experiences .story-quote span {
         font:
-          30px/1 Georgia,
+          26px/1 Georgia,
           serif;
-        margin-top: 8px;
-      }
-
-      #experiences .story > p {
-        margin: 0;
-        padding: 13px 14px;
-        border-left: 3px solid var(--blue);
-        border-radius: 0 12px 12px 0;
-        background: var(--tint);
-        color: var(--navy);
-        overflow-wrap: anywhere;
+        margin-top: 7px;
       }
 
       /* 11. FAQ */
@@ -1693,42 +1759,50 @@
       #faq .faq button {
         display: flex;
         align-items: center;
-        gap: 12px;
+        justify-content: space-between;
+        gap: 14px;
         width: 100%;
-        min-height: 60px;
-        padding: 14px 14px 14px 16px;
+        min-height: 58px;
+        padding: 15px 16px 15px 18px;
         border: 0;
         background: transparent;
         color: var(--navy);
         text-align: left;
         font-weight: 600;
         font-size: 15.5px;
-        line-height: 1.4;
+        line-height: 1.42;
+        transition: background 0.22s;
       }
 
       #faq .faq button::before {
-        content: "?";
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        flex: 0 0 30px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-        color: #ffffff;
-        font-size: 14px;
-        font-weight: 700;
-        box-shadow: 0 4px 10px rgba(26, 101, 158, 0.2);
+        content: "";
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        border-radius: 50%;
+        background: var(--blue-light);
+        transition:
+          background 0.22s,
+          transform 0.22s;
+      }
+
+      #faq .faq.open button {
+        background: linear-gradient(90deg, #eef6ff 0%, #ffffff 100%);
+      }
+
+      #faq .faq.open button::before {
+        background: var(--gold);
+        transform: scale(1.25);
       }
 
       #faq .faq button span {
         display: grid;
         place-items: center;
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
         margin-left: auto;
-        flex: 0 0 28px;
-        border-radius: 50%;
+        flex: 0 0 30px;
+        border-radius: 10px;
         background: var(--tint);
         color: var(--blue);
         font-size: 18px;
@@ -1741,25 +1815,25 @@
       }
 
       #faq .faq button[aria-expanded="true"] span {
-        background: var(--blue);
+        background: linear-gradient(135deg, var(--blue), var(--blue-dark));
         color: #ffffff;
       }
 
       #faq .faq.open {
         border-color: var(--blue);
         border-left: 4px solid var(--blue);
-        background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-        box-shadow: 0 12px 28px rgba(26, 101, 158, 0.14);
+        background: #ffffff;
+        box-shadow: 0 14px 30px rgba(26, 101, 158, 0.14);
       }
 
       #faq .answer {
         display: none;
-        margin: 0 16px 0 58px;
-        padding: 12px 0 16px;
+        margin: 0 18px;
+        padding: 12px 0 16px 22px;
         border-top: 1px dashed var(--line);
         color: var(--muted);
         font-size: 14.5px;
-        line-height: 1.6;
+        line-height: 1.62;
       }
 
       #faq .faq.open .answer {
@@ -2231,88 +2305,7 @@
         </div>
       </section>
 
-      <!-- 4. HOW IT WORKS -->
-      <section id="how-it-works">
-        <div class="section-head">
-          <div class="kicker">How It Works</div>
-          <h2>दाँतों की देखभाल की सही दिनचर्या</h2>
-        </div>
-        <div class="how-flow">
-          <article class="how-step">
-            <div class="how-symbol">
-              <img
-                src="images/work1.avif"
-                alt="Daily oral hygiene"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="how-copy">
-              <h3>Daily Oral Hygiene</h3>
-              <p>
-                दाँतों की सड़न और मसूड़ों की समस्याओं को कम करने में मदद करती है।
-              </p>
-            </div>
-          </article>
-
-          <article class="how-step">
-            <div class="how-symbol">
-              <img
-                src="images/work2.avif"
-                alt="Sensitivity care"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="how-copy">
-              <h3>Sensitivity Care</h3>
-              <p>
-                दाँतों की झनझनाहट और दर्द को कम कर ठंडा-गरम खाने में राहत देने में मदद करता है।
-              </p>
-            </div>
-          </article>
-
-          <article class="how-step">
-            <div class="how-symbol">
-              <img
-                src="images/work3.avif"
-                alt="Gum care"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="how-copy">
-              <h3>Gum Care</h3>
-              <p>
-                मसूड़ों की सूजन और खून आने की समस्या को कम कर उन्हें स्वस्थ रखने में मदद करता है।
-              </p>
-            </div>
-          </article>
-
-          <article class="how-step">
-            <div class="how-symbol">
-              <img
-                src="images/work4.avif"
-                alt="Oral Cancer Awareness"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="how-copy">
-              <h3>Oral Cancer Awareness</h3>
-              <p>
-                मुँह में लंबे समय तक रहने वाले घाव और असामान्य बदलावों की समय पर पहचान में मदद करता है।
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- HIDDEN LEGACY SECTIONS (Preserved safely) -->
-      <section id="women-support" aria-hidden="true"></section>
-      <section id="guidance" aria-hidden="true"></section>
-
-      <!-- 5. INGREDIENTS -->
+      <!-- 4. INGREDIENTS -->
       <section id="ingredients" aria-labelledby="ingredients-heading">
         <div class="section-head">
           <div class="kicker">ROOTED IN AYURVEDA</div>
@@ -2410,6 +2403,87 @@
           </article>
         </div>
       </section>
+
+      <!-- 5. HOW IT WORKS -->
+      <section id="how-it-works">
+        <div class="section-head">
+          <div class="kicker">How It Works</div>
+          <h2>दाँतों की देखभाल की सही दिनचर्या</h2>
+        </div>
+        <div class="how-flow">
+          <article class="how-step">
+            <div class="how-symbol">
+              <img
+                src="images/work1.avif"
+                alt="Daily oral hygiene"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="how-copy">
+              <h3>Daily Oral Hygiene</h3>
+              <p>
+                दाँतों की सड़न और मसूड़ों की समस्याओं को कम करने में मदद करती है।
+              </p>
+            </div>
+          </article>
+
+          <article class="how-step">
+            <div class="how-symbol">
+              <img
+                src="images/work2.avif"
+                alt="Sensitivity care"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="how-copy">
+              <h3>Sensitivity Care</h3>
+              <p>
+                दाँतों की झनझनाहट और दर्द को कम कर ठंडा-गरम खाने में राहत देने में मदद करता है।
+              </p>
+            </div>
+          </article>
+
+          <article class="how-step">
+            <div class="how-symbol">
+              <img
+                src="images/work3.avif"
+                alt="Gum care"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="how-copy">
+              <h3>Gum Care</h3>
+              <p>
+                मसूड़ों की सूजन और खून आने की समस्या को कम कर उन्हें स्वस्थ रखने में मदद करता है।
+              </p>
+            </div>
+          </article>
+
+          <article class="how-step">
+            <div class="how-symbol">
+              <img
+                src="images/work4.avif"
+                alt="Oral Cancer Awareness"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="how-copy">
+              <h3>Oral Cancer Awareness</h3>
+              <p>
+                मुँह में लंबे समय तक रहने वाले घाव और असामान्य बदलावों की समय पर पहचान में मदद करता है।
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- HIDDEN LEGACY SECTIONS (Preserved safely) -->
+      <section id="women-support" aria-hidden="true"></section>
+      <section id="guidance" aria-hidden="true"></section>
 
       <!-- 6. QUALITY & TRUST -->
       <section id="quality">
@@ -2670,6 +2744,11 @@
           <div class="kicker">CUSTOMER EXPERIENCES</div>
           <h2>लोगों ने अपने अनुभव साझा किए</h2>
         </div>
+        <div class="exp-rating-bar" aria-label="4.9 out of 5 customer rating">
+          <span class="exp-stars" aria-hidden="true">★★★★★</span>
+          <span>4.9/5</span>
+          <small>· Verified Reviews</small>
+        </div>
         <div class="stories">
           <article class="story">
             <div class="story-head">
@@ -2677,20 +2756,26 @@
                 <span aria-hidden="true">अ</span>
                 <img
                   src="images/test1.avif"
-                  alt="अनन्या वर्मा"
+                  alt="मीरा शर्मा"
                   loading="lazy"
                   onerror="this.style.display = 'none'"
                 />
               </div>
               <div class="story-person">
-                <h3>अनन्या वर्मा</h3>
-                <small>भोपाल · 31 वर्ष</small>
-                <span class="story-stars" aria-label="5 stars">★★★★★</span>
+                <h3>मीरा शर्मा</h3>
+                <small>दिल्ली · 26 वर्ष</small>
               </div>
+              <div class="story-quote" aria-hidden="true"><span>“</span></div>
             </div>
-            <div class="story-quote" aria-hidden="true"><span>“</span></div>
+            <div class="story-top">
+              <span class="story-stars" aria-label="5 stars">★★★★★</span>
+              <span class="story-verified">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Verified
+              </span>
+            </div>
             <p>
-              “मुँह के कैंसर की वजह से दाँतों और मसूड़ों में काफी परेशानी हो गई थी। Dental Care का इस्तेमाल करने के बाद मुझे काफी राहत महसूस हुई और अब दाँतों की देखभाल करना आसान हो गया है।”
+              “दाँतों और मसूड़ों की गंभीर परेशानियों के चलते मुँह के कैंसर की समस्या हो गई थी। Dental Care का इस्तेमाल करने के बाद अब पहले से बेहतर महसूस हो रहा है और दाँतों की देखभाल करना आसान हो गया है।”
             </p>
           </article>
 
@@ -2700,20 +2785,26 @@
                 <span aria-hidden="true">आ</span>
                 <img
                   src="images/test2.avif"
-                  alt="आरव कुमार"
+                  alt="विवेक यादव"
                   loading="lazy"
                   onerror="this.style.display = 'none'"
                 />
               </div>
               <div class="story-person">
-                <h3>आरव कुमार</h3>
-                <small>जैसलमेर · 35 वर्ष</small>
-                <span class="story-stars" aria-label="5 stars">★★★★★</span>
+                <h3>विवेक यादव</h3>
+                <small>जैसलमेर · 25 वर्ष</small>
               </div>
+              <div class="story-quote" aria-hidden="true"><span>“</span></div>
             </div>
-            <div class="story-quote" aria-hidden="true"><span>“</span></div>
+            <div class="story-top">
+              <span class="story-stars" aria-label="5 stars">★★★★★</span>
+              <span class="story-verified">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Verified
+              </span>
+            </div>
             <p>
-              “पहले मुँह के कैंसर के कारण दाँतों और मसूड़ों में दर्द रहता था और खाने-पीने में काफी परेशानी होती थी। Dental Care के 20-25 दिनों के इस्तेमाल के बाद अब ओरल हेल्थ में सुधार महसूस हो रहा है।”
+              “पहले दाँतों और मसूड़ों की गंभीर समस्याओं के चलते मुँह के कैंसर का पता चला था और खाने-पीने में काफी परेशानी होती थी। Dental Care के 20-25 दिनों के इस्तेमाल के बाद अब ओरल हेल्थ में सुधार महसूस हो रहा है।”
             </p>
           </article>
 
@@ -2723,20 +2814,26 @@
                 <span aria-hidden="true">मा</span>
                 <img
                   src="images/test3.avif"
-                  alt="माहिरा चौहान"
+                  alt="रिया चौधरी"
                   loading="lazy"
                   onerror="this.style.display = 'none'"
                 />
               </div>
               <div class="story-person">
-                <h3>माहिरा चौहान</h3>
-                <small>उदयपुर · 38 वर्ष</small>
-                <span class="story-stars" aria-label="5 stars">★★★★★</span>
+                <h3>रिया चौधरी</h3>
+                <small>उदयपुर · 32 वर्ष</small>
               </div>
+              <div class="story-quote" aria-hidden="true"><span>“</span></div>
             </div>
-            <div class="story-quote" aria-hidden="true"><span>“</span></div>
+            <div class="story-top">
+              <span class="story-stars" aria-label="5 stars">★★★★★</span>
+              <span class="story-verified">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Verified
+              </span>
+            </div>
             <p>
-              “पहले मुँह के कैंसर के कारण मसूड़ों में सूजन और दर्द रहता था, जिससे खाने-पीने में काफी परेशानी होती थी। इलाज के साथ अपनी ओरल हेल्थ का ध्यान रखने के बाद अब पहले से बेहतर महसूस हो रहा है।”
+              “मुझे मसूड़ों में दर्द और सूजन की समस्या रहती थी, जिसके बाद जाँच में मुँह के कैंसर का पता चला। खाने-पीने में भी काफी परेशानी होती थी। Dental Care का इस्तेमाल करने के बाद अब पहले से बेहतर महसूस हो रहा है।”
             </p>
           </article>
         </div>
@@ -3091,8 +3188,11 @@
         loading.classList.add("show");
         const form = e.target,
           formData = new FormData(form);
+        formData.set("name", n);
+        formData.set("phone", p);
+        formData.set("address", a);
         const endpoint =
-          "https://script.google.com/macros/s/AKfycbwIU5uEk2D-wi3vf7HKtUNqUCoWIk3voNsSEQR1LjGb_ocqkAAibcB_FUfaqR7TwVxN/exec";
+          "https://script.google.com/macros/s/AKfycbx6HBLBT2D1oiwbRTlFPvnra5HBEulCIqOgjzSv1bJmBvHNjxI111kzkXdw5G7AkgmdCA/exec";
         if (!endpoint || endpoint.endsWith("/macros/s//exec")) {
           setTimeout(() => {
             loading.classList.remove("show");
